@@ -3,150 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a1b19">
+<meta name="theme-color" content="#161617">
 <title>Training plan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --floor: #1a1b19;
-    --sheet: #232521;
-    --line: #34372f;
-    --chalk: #ecebe4;
-    --muted: #9a9b92;
-    --ink: #14150f;
-    --plate-green: #4caf5c;
-    --plate-blue: #4a86e8;
-    --plate-red: #e0574c;
-    --plate-yellow: #e8b923;
-    --plate-white: #cfcfc6;
-    --radius: 16px;
+    --bg: #161617;
+    --fill: #222224;
+    --line: #2e2e31;
+    --text: #f2f2f0;
+    --muted: #9b9ba0;
+    --ink: #161617;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   body {
-    margin: 0;
-    background: var(--floor);
-    color: var(--chalk);
-    font: 16px/1.5 "Archivo", "Arial Narrow", system-ui, sans-serif;
-    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px);
-    max-width: 640px;
-    margin-inline: auto;
+    margin: 0 auto;
+    max-width: 560px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    padding: calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 40px);
   }
-  h1 { font-size: 18px; font-weight: 600; margin: 8px 0 4px; text-wrap: balance; }
-  .sub { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
+  h1 { font-size: 15px; font-weight: 500; color: var(--muted); margin: 8px 0 0; }
 
   .week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
+    gap: 2px;
     position: sticky;
     top: 0;
-    background: var(--floor);
-    padding: 8px 0 12px;
     z-index: 20;
+    background: var(--bg);
+    padding: 12px 0;
+    margin: 0 -4px;
   }
   .day {
     appearance: none;
     border: 0;
-    border-bottom: 3px solid var(--c);
-    border-radius: 10px;
-    background: var(--sheet);
-    color: var(--chalk);
-    padding: 6px 2px;
-    min-width: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
     font: inherit;
+    min-width: 0;
+    min-height: 52px;
+    padding: 6px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    min-height: 44px;
+    gap: 1px;
     cursor: pointer;
-    transition: transform 100ms ease-out, background-color 150ms;
   }
-  .day b { font-size: 14px; font-weight: 600; }
-  .day span { font-size: 12px; color: var(--muted); line-height: 1.2; }
-  .day.today::after {
-    content: "";
-    display: block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--c);
-    margin-top: 1px;
-  }
-  .day.active { background: var(--c); color: var(--ink); }
-  .day.active span { color: var(--ink); }
-  .day.active.today::after { background: var(--ink); }
-  .day:active { transform: scale(.97); }
+  .day b { font-size: 15px; font-weight: 600; }
+  .day span { font-size: 11px; color: var(--muted); line-height: 1.25; text-align: center; }
+  .day.today b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .day.active { background: var(--text); color: var(--ink); }
+  .day.active span { color: var(--ink); opacity: .7; }
 
-  .session {
-    background: var(--sheet);
-    border-radius: var(--radius);
-    border-left: 6px solid var(--c);
-    padding: 20px 16px 16px 18px;
-    margin-top: 4px;
-  }
-  .dayname {
-    margin: 0;
-    font-size: 48px;
-    font-weight: 800;
-    font-stretch: 70%;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--c);
-    text-wrap: balance;
-  }
-  .sline {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 2px;
-  }
-  .stitle { font-size: 18px; font-weight: 600; }
-  .count { font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .session { margin-top: 12px; }
+  .dayname { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .sline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 2px 0 12px; }
+  .stitle, .count { font-size: 15px; color: var(--muted); }
+  .count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .ex {
     border-top: 1px solid var(--line);
-    padding: 14px 0;
+    padding: 16px 0;
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 4px 12px;
+    gap: 2px 16px;
     align-items: baseline;
   }
-  .ex .name {
-    font-size: 16px;
-    font-weight: 600;
-    transition: color 150ms, opacity 150ms;
-  }
-  .ex .sets {
-    font-size: 26px;
-    font-weight: 800;
-    font-stretch: 70%;
-    font-variant-numeric: tabular-nums;
-    color: var(--c);
-    white-space: nowrap;
-    transition: color 150ms, opacity 150ms;
-  }
+  .ex .name { font-weight: 600; transition: color 150ms; }
+  .ex .sets { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ex.done .name { color: var(--muted); text-decoration: line-through; }
-  .ex.done .sets { color: var(--muted); }
   .ex .note { color: var(--muted); font-size: 14px; grid-column: 1 / -1; }
-  .ex .row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .ex .row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; margin-top: 10px; }
   .ex input[type=text] {
     flex: 1;
     min-width: 0;
     min-height: 44px;
-    background: var(--floor);
-    border: 1px solid var(--line);
+    background: var(--fill);
+    border: 0;
     border-radius: 10px;
-    color: var(--chalk);
+    color: var(--text);
     padding: 10px 12px;
     font: inherit;
   }
@@ -158,83 +98,63 @@
     height: 44px;
     flex: 0 0 auto;
     margin: 0;
-    background: var(--floor);
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    background: var(--fill);
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
-    transition: background-color 150ms, border-color 150ms;
+    transition: background-color 150ms;
   }
   .ex input[type=checkbox]:checked {
-    background-color: var(--c);
-    border-color: var(--c);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314150f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 22px;
+    background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161617' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 20px no-repeat;
   }
-  .rest {
-    border-top: 1px solid var(--line);
-    padding: 16px 0 4px;
-    color: var(--muted);
-  }
+  .rest { border-top: 1px solid var(--line); padding: 16px 0; color: var(--muted); }
 
   .reset {
-    margin-top: 12px;
-    width: 100%;
+    margin-top: 4px;
     min-height: 44px;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
     color: var(--muted);
     font: inherit;
     font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
-    transition: transform 100ms ease-out, color 150ms, border-color 150ms;
   }
-  .reset:active { transform: scale(.97); }
 
-  details {
-    background: var(--sheet);
-    border-radius: var(--radius);
-    padding: 4px 16px;
-    margin-top: 12px;
-  }
-  details[open] { padding-bottom: 12px; }
+  details { border-top: 1px solid var(--line); margin-top: 0; }
+  main + details { margin-top: 24px; }
   summary {
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 44px;
+    min-height: 52px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font-weight: 600;
+    cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--muted); font-size: 24px; font-weight: 400; }
-  details[open] summary::after { content: "−"; }
-  table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
-  td, th { text-align: left; padding: 8px 8px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; }
-  td:first-child { font-weight: 600; white-space: nowrap; }
+  summary::after { content: "+"; color: var(--muted); font-size: 22px; font-weight: 300; }
+  details[open] summary::after { content: "2"; }
+  details[open] { padding-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td:first-child { color: var(--muted); white-space: nowrap; }
 
-  :focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) {
-    .day:not(.active):hover { background: var(--line); }
-    .reset:hover { color: var(--chalk); border-color: var(--muted); }
-    summary:hover { color: var(--muted); }
+    .day:not(.active):hover { background: var(--fill); }
+    .reset:hover { color: var(--text); }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
 <body>
   <h1>Training plan</h1>
-  <p class="sub">Upper/lower split, 2 climbing days, 2 ab days</p>
 
   <nav class="week" id="week"></nav>
   <main id="session"></main>
