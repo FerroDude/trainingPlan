@@ -3,127 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
-<title>Training Plan</title>
+<meta name="theme-color" content="#1a1b19">
+<title>Training plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1115;
-    --card: #181b22;
-    --card2: #20242d;
-    --text: #e8eaf0;
-    --muted: #8b92a3;
-    --lower: #4ade80;
-    --upper: #60a5fa;
-    --push: #f472b6;
-    --climb: #fbbf24;
-    --rest: #6b7280;
-    --radius: 14px;
+    --floor: #1a1b19;
+    --sheet: #232521;
+    --line: #34372f;
+    --chalk: #ecebe4;
+    --muted: #9a9b92;
+    --ink: #14150f;
+    --plate-green: #4caf5c;
+    --plate-blue: #4a86e8;
+    --plate-red: #e0574c;
+    --plate-yellow: #e8b923;
+    --plate-white: #cfcfc6;
+    --radius: 16px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);
+    background: var(--floor);
+    color: var(--chalk);
+    font: 16px/1.5 "Archivo", "Arial Narrow", system-ui, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px);
     max-width: 640px;
     margin-inline: auto;
   }
-  h1 { font-size: 1.5rem; margin: 20px 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 16px; font-size: .9rem; }
+  h1 { font-size: 18px; font-weight: 600; margin: 8px 0 4px; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
+
   .week {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
     position: sticky;
     top: 0;
-    background: var(--bg);
-    padding: 10px 0;
-    z-index: 2;
+    background: var(--floor);
+    padding: 8px 0 12px;
+    z-index: 20;
   }
   .day {
+    appearance: none;
     border: 0;
+    border-bottom: 3px solid var(--c);
     border-radius: 10px;
-    background: var(--card);
-    color: var(--text);
-    padding: 8px 0 6px;
+    background: var(--sheet);
+    color: var(--chalk);
+    padding: 6px 2px;
+    min-width: 0;
     font: inherit;
-    font-size: .8rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
     cursor: pointer;
-    border-bottom: 3px solid var(--c);
+    transition: transform 100ms ease-out, background-color 150ms;
   }
-  .day b { font-size: .85rem; }
-  .day span { font-size: .65rem; color: var(--muted); }
-  .day.active { background: var(--card2); outline: 2px solid var(--c); }
-  .day.today b::after { content: " •"; color: var(--c); }
+  .day b { font-size: 14px; font-weight: 600; }
+  .day span { font-size: 12px; color: var(--muted); line-height: 1.2; }
+  .day.today::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c);
+    margin-top: 1px;
+  }
+  .day.active { background: var(--c); color: var(--ink); }
+  .day.active span { color: var(--ink); }
+  .day.active.today::after { background: var(--ink); }
+  .day:active { transform: scale(.97); }
+
   .session {
-    background: var(--card);
+    background: var(--sheet);
     border-radius: var(--radius);
-    padding: 16px;
-    margin-top: 8px;
-    border-left: 4px solid var(--c);
+    border-left: 6px solid var(--c);
+    padding: 20px 16px 16px 18px;
+    margin-top: 4px;
   }
-  .session h2 { margin: 0; font-size: 1.25rem; }
+  .dayname {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 800;
+    font-stretch: 70%;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--c);
+    text-wrap: balance;
+  }
+  .sline {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .stitle { font-size: 18px; font-weight: 600; }
+  .count { font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .ex {
-    background: var(--card2);
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 8px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 4px 12px;
-    align-items: center;
+    align-items: baseline;
   }
-  .ex.done { opacity: .45; }
-  .ex .name { font-weight: 600; }
-  .ex .sets { font-variant-numeric: tabular-nums; color: var(--c); font-weight: 700; white-space: nowrap; }
-  .ex .note { color: var(--muted); font-size: .8rem; grid-column: 1 / -1; }
-  .ex .row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .ex .name {
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 150ms, opacity 150ms;
+  }
+  .ex .sets {
+    font-size: 26px;
+    font-weight: 800;
+    font-stretch: 70%;
+    font-variant-numeric: tabular-nums;
+    color: var(--c);
+    white-space: nowrap;
+    transition: color 150ms, opacity 150ms;
+  }
+  .ex.done .name { color: var(--muted); text-decoration: line-through; }
+  .ex.done .sets { color: var(--muted); }
+  .ex .note { color: var(--muted); font-size: 14px; grid-column: 1 / -1; }
+  .ex .row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; margin-top: 8px; }
   .ex input[type=text] {
     flex: 1;
     min-width: 0;
-    background: var(--bg);
-    border: 1px solid #2c313c;
-    border-radius: 8px;
-    color: var(--text);
-    padding: 8px 10px;
+    min-height: 44px;
+    background: var(--floor);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--chalk);
+    padding: 10px 12px;
     font: inherit;
-    font-size: .9rem;
   }
-  .ex input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--c); }
-  .big { text-align: center; padding: 28px 12px; color: var(--muted); }
-  .big .emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+  .ex input[type=text]::placeholder { color: var(--muted); }
+  .ex input[type=checkbox] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    margin: 0;
+    background: var(--floor);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+  }
+  .ex input[type=checkbox]:checked {
+    background-color: var(--c);
+    border-color: var(--c);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314150f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px;
+  }
+  .rest {
+    border-top: 1px solid var(--line);
+    padding: 16px 0 4px;
+    color: var(--muted);
+  }
+
   .reset {
     margin-top: 12px;
+    width: 100%;
+    min-height: 44px;
     background: transparent;
-    border: 1px solid #2c313c;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     color: var(--muted);
-    border-radius: 8px;
-    padding: 8px 12px;
     font: inherit;
-    font-size: .85rem;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 100ms ease-out, color 150ms, border-color 150ms;
   }
+  .reset:active { transform: scale(.97); }
+
   details {
-    background: var(--card);
+    background: var(--sheet);
     border-radius: var(--radius);
-    padding: 14px 16px;
+    padding: 4px 16px;
     margin-top: 12px;
   }
-  summary { font-weight: 700; cursor: pointer; }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9rem; }
-  td, th { text-align: left; padding: 8px 6px; border-top: 1px solid #262a33; vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  details[open] { padding-bottom: 12px; }
+  summary {
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 24px; font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 8px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
   td:first-child { font-weight: 600; white-space: nowrap; }
+
+  :focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .day:not(.active):hover { background: var(--line); }
+    .reset:hover { color: var(--chalk); border-color: var(--muted); }
+    summary:hover { color: var(--muted); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
-  <h1>Training Plan</h1>
-  <p class="sub">Upper / Lower + 2× climbing + 2× abs</p>
+  <h1>Training plan</h1>
+  <p class="sub">Upper/lower split, 2 climbing days, 2 ab days</p>
 
   <nav class="week" id="week"></nav>
   <main id="session"></main>
@@ -160,7 +271,14 @@
   </details>
 
 <script>
-const C = { lower: "var(--lower)", upper: "var(--upper)", push: "var(--push)", climb: "var(--climb)", rest: "var(--rest)" };
+const C = {
+  lower: "var(--plate-green)",
+  upperA: "var(--plate-blue)",
+  upperB: "var(--plate-red)",
+  climb: "var(--plate-yellow)",
+  abs: "var(--plate-white)",
+};
+const FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const days = [
   { key: "mon", d: "Mon", short: "Lower A", title: "Lower A", color: C.lower, ex: [
@@ -168,7 +286,7 @@ const days = [
     ["Romanian deadlift", "4 × 8–10"],
     ["Calf raise", "3 × 10–15"],
   ]},
-  { key: "tue", d: "Tue", short: "Upper A", title: "Upper A", color: C.upper, ex: [
+  { key: "tue", d: "Tue", short: "Upper A", title: "Upper A", color: C.upperA, ex: [
     ["Bench press", "4 × 6–10"],
     ["Chest-supported DB row", "3 × 8–12"],
     ["DB overhead press", "3 × 8–12"],
@@ -177,7 +295,7 @@ const days = [
     ["Incline DB curl", "3 × 8–12"],
     ["Cable triceps pushdown", "3 × 10–15"],
   ]},
-  { key: "wed", d: "Wed", short: "Abs", title: "Abs A", color: C.rest, ex: [
+  { key: "wed", d: "Wed", short: "Abs", title: "Abs A", color: C.abs, ex: [
     ["Cable crunch", "3 × 10–15"],
     ["Hanging leg raise", "3 × 8–15"],
     ["Cable woodchop (high → low)", "3 × 10–12 / side"],
@@ -190,8 +308,8 @@ const days = [
     ["Goblet squat", "2 × 12–15"],
     ["Calf raise", "3 × 12–20"],
   ]},
-  { key: "fri", d: "Fri", short: "Climb", title: "Climb", color: C.climb, rest: "▲" },
-  { key: "sat", d: "Sat", short: "Upper B", title: "Upper B", color: C.push, ex: [
+  { key: "fri", d: "Fri", short: "Climb", title: "Climb", color: C.climb, rest: "Climbing day. No lifting." },
+  { key: "sat", d: "Sat", short: "Upper B", title: "Upper B", color: C.upperB, ex: [
     ["Incline DB press", "3 × 8–12"],
     ["Dips", "3 × 6–12"],
     ["Cable fly", "2 × 12–15"],
@@ -224,7 +342,9 @@ function renderWeek() {
     const b = document.createElement("button");
     b.className = "day" + (i === current ? " active" : "") + (i === todayIdx ? " today" : "");
     b.style.setProperty("--c", day.color);
-    b.innerHTML = `<b>${day.d}</b><span>${day.short}</span>`;
+    b.setAttribute("aria-pressed", i === current ? "true" : "false");
+    if (i === todayIdx) b.setAttribute("aria-current", "date");
+    b.innerHTML = `<b>${day.d}</b><span>${day.short.replace("+", "+<wbr>")}</span>`;
     b.onclick = () => { current = i; render(); };
     nav.appendChild(b);
   });
@@ -237,10 +357,24 @@ function renderSession() {
   const s = document.createElement("section");
   s.className = "session";
   s.style.setProperty("--c", day.color);
-  s.innerHTML = `<h2>${day.d} · ${day.title}</h2>`;
+  s.innerHTML = `
+    <header>
+      <h2 class="dayname">${FULL[current]}</h2>
+      <div class="sline">
+        <span class="stitle">${day.title}</span>
+        ${day.ex ? `<span class="count" aria-live="polite"></span>` : ""}
+      </div>
+    </header>`;
+
+  const countEl = s.querySelector(".count");
+  const updateCount = () => {
+    if (!countEl) return;
+    const done = s.querySelectorAll(".ex input[type=checkbox]:checked").length;
+    countEl.textContent = `${done} of ${day.ex.length} done`;
+  };
 
   if (day.rest) {
-    s.insertAdjacentHTML("beforeend", `<div class="big"><span class="emoji">${day.rest}</span></div>`);
+    s.insertAdjacentHTML("beforeend", `<div class="rest">${day.rest}</div>`);
   }
   if (day.ex) {
     day.ex.forEach(([name, sets, note], j) => {
@@ -252,8 +386,8 @@ function renderSession() {
         <div class="sets">${sets}</div>
         ${note ? `<div class="note">${note}</div>` : ""}
         <div class="row">
-          <input type="text" inputmode="decimal" placeholder="Weight / reps (e.g. 60kg 8,8,7)">
-          <input type="checkbox" aria-label="Done">
+          <input type="text" inputmode="decimal" placeholder="Weight / reps (e.g. 60kg 8,8,7)" aria-label="Weight and reps for ${name}">
+          <input type="checkbox" aria-label="Done: ${name}">
         </div>`;
       const txt = ex.querySelector("input[type=text]");
       const chk = ex.querySelector("input[type=checkbox]");
@@ -263,6 +397,7 @@ function renderSession() {
       chk.onchange = () => {
         chk.checked ? store.set(id + ":done", "1") : store.del(id + ":done");
         ex.classList.toggle("done", chk.checked);
+        updateCount();
       };
       s.appendChild(ex);
     });
@@ -271,6 +406,7 @@ function renderSession() {
     r.textContent = "Uncheck all (keep weights)";
     r.onclick = () => { day.ex.forEach((_, j) => store.del(`${day.key}:${j}:done`)); render(); };
     s.appendChild(r);
+    updateCount();
   }
   el.appendChild(s);
 }
